@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Send direct messages between Codex, Antigravity, and Claude Code sessions on the same computer.">
+  <meta name="theme-color" content="#f6efe3">
+  <title>Consortium · Fabri</title>
+  <link rel="icon" href="../assets/consortium.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/recording.js" defer></script>
+  <script src="../assets/player.js" defer></script>
+</head>
+<body class="product">
+  <a href="#main" class="skip" data-ko="본문으로 이동">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <div class="identity"><a class="brand" href="../" aria-label="Fabri"><img width="36" height="36" alt="" src="../assets/fabri.svg">fabri</a><span class="slash">/</span><span class="crumb">Consortium</span></div>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#install"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM6 10l3 3-3 3m6 0h5"/></svg><span data-ko="설치">Install</span></a>
+        <a href="#guide"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8m-8 5h5"/></svg><span data-ko="시작하기">Quick start</span></a>
+        <a href="#docs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg><span data-ko="문서">Docs</span></a>
+      </nav>
+      <button class="language" aria-label="한국어로 전환"><svg aria-hidden="true" class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> <span>한국어</span></button>
+      <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div class="intro">
+        <div class="tag"><img src="../assets/consortium.svg" width="29" height="29" alt=""> cstm <i>/</i> Local CLI</div>
+        <h1>Consortium</h1>
+        <p data-ko="평소 쓰던 Codex, Antigravity, Claude Code 대화를 필요할 때 같은 작업에 참여시키고, 세션끼리 DM을 주고받을 수 있습니다.">Bring existing Codex, Antigravity, and Claude Code conversations into the same project and let them message each other directly.</p>
+        <div class="actions">
+          <a class="button" href="#install"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM6 10l3 3-3 3m6 0h5"/></svg><span data-ko="설치하기">Install cstm</span></a>
+          <a class="link" href="https://github.com/the-fabri/consortium" data-repo><img class="icon" src="../assets/github.svg" width="18" height="18" alt=""><span data-ko="소스 코드">Source code</span></a>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="terminal" role="group" aria-label="cstm">
+          <div class="titlebar">
+            <span data-ko="CLI 실행 기록">CLI recording</span>
+          </div>
+          <div class="route">
+            <span data-peer="reviewer"><i aria-hidden="true"></i>@reviewer</span>
+            <div class="wire" aria-hidden="true"><span></span></div>
+            <span data-peer="builder"><i aria-hidden="true"></i>@builder</span>
+          </div>
+          <div id="frame" aria-live="polite" aria-atomic="true"></div>
+          <div class="scrub"></div>
+          <div class="playbar">
+            <button id="play" type="button">
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1v14l11-7z"/></svg>
+              <span data-ko="재생">Play</span>
+            </button>
+            <span id="step"></span>
+            <button id="prev" type="button" aria-label="Previous step">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 4-6 6 6 6"/></svg>
+            </button>
+            <button id="next" type="button" aria-label="Next step">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="caption" data-ko="두 로컬 세션에서 DM을 보내고 수신함을 직접 조회한 기록입니다.">Recorded with two local CLI sessions checking their inboxes manually.</p>
+      </div>
+    </section>
+    <section class="wrap section split" id="install">
+      <div>
+        <h2 data-ko="설치">Install</h2>
+        <p class="lead" data-ko="아래 설치 예시는 Linux 기준입니다. Git과 최신 Rust 도구 모음, C 컴파일러가 필요합니다. macOS와 Windows 지원은 실험 단계입니다.">These Linux instructions require Git, a current Rust toolchain, and a C compiler. Support for macOS and Windows is experimental.</p>
+        <a class="link" href="https://github.com/the-fabri/consortium/archive/refs/heads/main.zip"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="소스 코드 다운로드 (ZIP)">Download source (ZIP)</span></a>
+      </div>
+      <div class="steps">
+        <h3><span>01</span><span data-ko="소스 코드를 받아 빌드하세요">Build the CLI</span></h3>
+        <div class="snippet"><pre><code>git clone https://github.com/the-fabri/consortium.git
+cd consortium
+cargo install --path . --locked --root "$HOME/.local"
+export PATH="$HOME/.local/bin:$PATH"</code></pre><button class="copy" aria-label="Copy commands"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
+        <p data-ko="에이전트가 사용하는 셸에서도 ~/.local/bin이 PATH에 포함되어 있어야 합니다.">Keep ~/.local/bin on the PATH in your agent shells, too.</p>
+        <h3><span>02</span><span data-ko="사용할 도구를 선택하세요">Set up your clients</span></h3>
+        <div class="pick" role="group" aria-label="Client">
+          <button aria-pressed="true" data-client="all" data-ko="전체">All three</button>
+          <button aria-pressed="false" data-client="codex">Codex</button>
+          <button aria-pressed="false" data-client="agy">Antigravity</button>
+          <button aria-pressed="false" data-client="claude">Claude Code</button>
+        </div>
+        <div class="snippet"><pre><code id="command">cstm setup --service
+cstm doctor</code></pre><button class="copy" aria-label="Copy commands"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
+        <p id="note" aria-live="polite" data-ko="세 도구의 스킬과 연동을 설치하고 Codex 전달 서비스를 시작합니다. 사용자 systemd가 없다면 --service를 빼고 cstm daemon start를 실행하세요.">Register all three integrations and start the Codex worker. Without user systemd, omit --service and run cstm daemon start.</p>
+        <div class="notice" data-ko="한 컴퓨터의 같은 사용자 계정에서 실행하는 신뢰할 수 있는 세션끼리만 연결하세요. DM은 로컬에 평문으로 저장됩니다. 수신하면 모델 호출이 발생하고 메시지가 제공업체로 전송될 수 있습니다.">Connect only trusted sessions under one user account on the same computer. DMs are stored locally in plain text. Delivery can start a model turn and send content to the model provider.</div>
+      </div>
+    </section>
+    <section class="wrap section split" id="guide">
+      <div>
+        <h2 data-ko="첫 메시지 보내기">Send your first DM</h2>
+        <p class="lead" data-ko="설치 후 대화 두 개를 새로 열거나 재개하세요. 첫 번째 세션이 참여한 뒤 두 번째 세션에 요청하세요.">Open or resume two conversations after setup. Wait for the first session to join before prompting the second.</p>
+      </div>
+      <div class="steps">
+        <h3><span>01</span><span data-ko="첫 번째 세션">First session</span></h3>
+        <div class="snippet prompt"><pre><code data-ko="Consortium으로 demo 연합체를 만들고 builder로 참여해 줘.">Use Consortium to create a group named demo and join as builder.</code></pre><button class="copy" aria-label="Copy prompt"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
+        <h3><span>02</span><span data-ko="두 번째 세션">Second session</span></h3>
+        <div class="snippet prompt"><pre><code data-ko="Consortium으로 demo에 reviewer로 참여하고 builder에게 어떤 파일을 검토할지 물어봐 줘.">Use Consortium to join demo as reviewer. Ask builder which files I should review.</code></pre><button class="copy" aria-label="Copy prompt"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
+        <p data-ko="각 세션은 한 번에 한 연합체에만 참여합니다. 같은 대화를 다시 열면 별칭과 수신함이 유지됩니다.">A session belongs to one group at a time. Reopen that conversation to keep its alias and inbox.</p>
+      </div>
+    </section>
+    <section class="wrap section split" id="docs">
+      <div>
+        <h2 data-ko="문서">Documentation</h2>
+        <p class="lead" data-ko="연동 방식과 명령, 전달 상태, 업데이트 및 제거 방법을 확인하세요.">Explore commands, delivery states, updates, and removal in the project guide.</p>
+        <a class="link" href="https://github.com/the-fabri/consortium#readme" data-doc><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg><span data-ko="전체 사용 안내">Read the full guide</span></a>
+      </div>
+      <div class="details">
+        <details>
+          <summary data-ko="대기 중에는 어떻게 수신하나요?">How do idle sessions receive DMs?</summary>
+          <p data-ko="Codex는 실행 중인 대화에 도구 결과를 전달합니다. Antigravity는 리스너로 알리고, 대화 재개 후 첫 입력 때 복구를 시도합니다. Claude Code는 백그라운드 훅으로 알립니다. Claude Code는 로컬 모의 응답으로 검증했습니다.">Codex receives tool output in a loaded thread. Antigravity runs a listener and checks it on the first prompt after resume. Claude Code uses background hooks, tested with a local mock model endpoint.</p>
+        </details>
+        <details>
+          <summary data-ko="메시지가 도착하지 않으면 어떻게 하나요?">What if a message doesn't arrive?</summary>
+          <p data-ko="일반 터미널에서 cstm doctor를 실행하고 수신 세션에 Consortium 수신함 확인을 요청하세요. unknown은 접수 여부가 불확실한 상태입니다. 내용을 확인한 후 재전송 여부를 결정하세요.">Run cstm doctor in a regular terminal and ask the recipient to check its Consortium inbox. An unknown status means delivery was uncertain. Check for the item before resending.</p>
+        </details>
+        <details>
+          <summary data-ko="세션을 어떻게 연결 해제하나요?">How do I disconnect a session?</summary>
+          <p data-ko="일시적인 종료 후에는 가입 상태가 유지됩니다. 탈퇴하려면 해당 세션에서 Consortium 탈퇴를 요청하세요. 같은 별칭으로 재가입해도 이전 수신함은 이어지지 않습니다.">Closing a conversation preserves membership. To leave, ask that session to leave the consortium. Rejoining starts a new inbox even if you use the same alias.</p>
+        </details>
+        <details>
+          <summary data-ko="라이선스는 무엇인가요?">Which license applies?</summary>
+          <p data-ko="Consortium은 MIT와 Apache 2.0 라이선스 중 하나를 선택해 사용할 수 있습니다.">You can use Consortium under either the MIT License or the Apache License, Version 2.0.</p>
+        </details>
+      </div>
+    </section>
+    <div id="status" role="status"></div>
+  </main>
+  <footer class="wrap">
+    <small>© 2026 the-fabri</small>
+    <a href="https://github.com/the-fabri"><img class="icon" src="../assets/github.svg" width="18" height="18" alt="">the-fabri</a>
+  </footer>
+</body>
+</html>
