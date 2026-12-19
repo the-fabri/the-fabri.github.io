@@ -118,6 +118,7 @@ code,pre {font-family:var(--mono)}
 .pick {margin:17px 0 0;flex-wrap:wrap;gap:6px}
 .pick button {font-size:14px;font-weight:520;border:1px solid var(--line);border-radius:7px;padding:8px 13px}
 .pick button[aria-pressed="true"] {background:var(--ink);color:white;border-color:var(--ink)}
+#codex-help .link {margin-top:10px;font-size:15px}
 .notice {margin-top:24px;padding-left:18px;border-left:3px solid var(--accent);font-size:15px}
 details {border-bottom:1px solid var(--line)}
 summary {cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:19px 0;gap:18px;font-size:19px;font-weight:530;letter-spacing:-.027em;line-height:1.4}
@@ -197,11 +198,15 @@ summary:hover {color:var(--accent)}
   .product .actions {gap:15px}
   .actions .button {padding:0 14px;gap:10px}
 }
+@media (max-width:375px) {
+  #client-heading + .pick {display:grid;grid-template-columns:1fr 1fr}
+}
 @media (max-width:355px) {
   .slash,.crumb {display:none}
   .actions .link {font-size:14px}
   .actions .button {font-size:14px}
-  .steps .pick {display:grid;grid-template-columns:1fr 1fr}
+  #install-heading + .pick button {padding-inline:5px;font-size:12px}
+  #install .snippet pre {padding-left:10px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}

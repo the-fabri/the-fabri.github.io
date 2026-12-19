@@ -40,23 +40,55 @@ if (toggle) {
 
 const command = document.querySelector('#command');
 if (command) {
-  if (ko) document.querySelector('[data-doc]').href = 'https://github.com/the-fabri/consortium/blob/main/README.ko.md';
-  const note = document.querySelector('#note');
-  const clients = {
-    all: [' --service', note.textContent],
-    codex: [' codex --service', choose('Register the MCP tool and start the Codex worker. Without user systemd, omit --service and run cstm daemon start.', 'MCP 도구를 등록하고 전달 서비스를 시작합니다. 사용자 systemd가 없다면 --service를 빼고 cstm daemon start를 실행하세요.')],
-    agy: [' agy', choose('Install the skill and hooks. After joining, allow the listener to start in the conversation.', '스킬과 훅을 설치합니다. 참여 후 해당 대화에서 리스너 실행 요청을 확인하세요.')],
-    claude: [' claude', choose('Install the skill and background hooks. Reopen Claude Code to load them. Bash commands may need approval.', '스킬과 백그라운드 훅을 설치합니다. Claude Code를 다시 열어 적용하세요. Bash 명령 실행에 승인이 필요할 수 있습니다.')]
-  };
-  const buttons = document.querySelectorAll('[data-client]');
-  for (const button of buttons) {
-    button.onclick = () => {
-      for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
-      const [args, help] = clients[button.dataset.client];
-      command.textContent = 'cstm setup'+args+'\ncstm doctor';
-      note.textContent = help;
-    };
+  const codexHelp = document.querySelector('#codex-help');
+  if (ko) {
+    const readme = 'https://github.com/the-fabri/consortium/blob/main/README.ko.md';
+    document.querySelector('[data-doc]').href = readme;
+    codexHelp.querySelector('a').href = readme + '#codex';
   }
+
+  function bindPicker(key, code, note, options, onSelect) {
+    const buttons = document.querySelectorAll('[data-' + key + ']');
+    for (const button of buttons) {
+      button.onclick = () => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        const selected = button.dataset[key];
+        const [text, help] = options[selected];
+        code.textContent = text;
+        note.textContent = help;
+        onSelect?.(selected);
+      };
+    }
+  }
+
+  const install = document.querySelector('#install-command');
+  const installNote = document.querySelector('#install-note');
+  bindPicker('install', install, installNote, {
+    brew: [install.textContent, installNote.textContent],
+    binstall: [
+      'cargo binstall --git https://github.com/the-fabri/consortium.git --strategies crate-meta-data cstm',
+      choose('Requires cargo-binstall. Downloads a prebuilt binary for macOS, Linux or Windows.',
+        'cargo-binstall이 필요합니다. macOS, Linux, Windows용 실행 파일을 내려받습니다.')
+    ],
+    source: [
+      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.1.0 cstm',
+      choose('Build v0.1.0 with Cargo and a C compiler. SQLite is bundled.',
+        'Cargo와 C 컴파일러로 v0.1.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
+    ]
+  });
+
+  const note = document.querySelector('#note');
+  bindPicker('client', command, note, {
+    all: [command.textContent, note.textContent],
+    codex: ['cstm setup codex\ncstm daemon start\ncstm doctor',
+      choose('Register the MCP tool and start the Codex worker.', 'MCP 도구를 등록하고 Codex 전달 데몬을 시작합니다.')],
+    agy: ['cstm setup agy\ncstm doctor',
+      choose('Install the skill and hooks. After joining, allow the listener to start in the conversation.', '스킬과 훅을 설치합니다. 참여 후 해당 대화에서 리스너 실행 요청을 확인하세요.')],
+    claude: ['cstm setup claude\ncstm doctor',
+      choose('Install the skill and background hooks. Reopen Claude Code to load them. Bash commands may need approval.', '스킬과 백그라운드 훅을 설치합니다. Claude Code를 다시 열어 적용하세요. Bash 명령 실행에 승인이 필요할 수 있습니다.')]
+  }, client => {
+    codexHelp.hidden = client !== 'all' && client !== 'codex';
+  });
   const status = document.querySelector('#status');
   let toast;
   for (const button of document.querySelectorAll('.copy')) {

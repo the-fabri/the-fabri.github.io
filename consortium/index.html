@@ -70,26 +70,33 @@
     <section class="wrap section split" id="install">
       <div>
         <h2 data-ko="설치">Install</h2>
-        <p class="lead" data-ko="아래 설치 예시는 Linux 기준입니다. Git과 최신 Rust 도구 모음, C 컴파일러가 필요합니다. macOS와 Windows 지원은 실험 단계입니다.">These Linux instructions require Git, a current Rust toolchain, and a C compiler. Support for macOS and Windows is experimental.</p>
-        <a class="link" href="https://github.com/the-fabri/consortium/archive/refs/heads/main.zip"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="소스 코드 다운로드 (ZIP)">Download source (ZIP)</span></a>
+        <p class="lead" data-ko="Linux, macOS, Windows용 실행 파일을 제공합니다. macOS와 Windows 지원은 실험 단계입니다.">Prebuilt binaries are available for Linux, macOS and Windows. Support for macOS and Windows is experimental.</p>
+        <a class="link" href="https://github.com/the-fabri/consortium/releases/tag/v0.1.0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="v0.1.0 다운로드 · Early Access">Download v0.1.0 · Early Access</span></a>
       </div>
       <div class="steps">
-        <h3><span>01</span><span data-ko="소스 코드를 받아 빌드하세요">Build the CLI</span></h3>
-        <div class="snippet"><pre><code>git clone https://github.com/the-fabri/consortium.git
-cd consortium
-cargo install --path . --locked --root "$HOME/.local"
-export PATH="$HOME/.local/bin:$PATH"</code></pre><button class="copy" aria-label="Copy commands"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
-        <p data-ko="에이전트가 사용하는 셸에서도 ~/.local/bin이 PATH에 포함되어 있어야 합니다.">Keep ~/.local/bin on the PATH in your agent shells, too.</p>
-        <h3><span>02</span><span data-ko="사용할 도구를 선택하세요">Set up your clients</span></h3>
-        <div class="pick" role="group" aria-label="Client">
+        <h3 id="install-heading"><span>01</span><span data-ko="설치 방법을 선택하세요">Choose an install method</span></h3>
+        <div class="pick" role="group" aria-labelledby="install-heading">
+          <button aria-pressed="true" data-install="brew">Homebrew</button>
+          <button aria-pressed="false" data-install="binstall">cargo-binstall</button>
+          <button aria-pressed="false" data-install="source" data-ko="소스 빌드">From source</button>
+        </div>
+        <div class="snippet"><pre><code id="install-command">brew install the-fabri/tap/cstm</code></pre><button class="copy" aria-label="Copy commands"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
+        <p id="install-note" aria-live="polite" data-ko="macOS와 Linux에서 Homebrew로 설치합니다. 설치 후 cstm --version으로 버전을 확인하세요.">Use Homebrew on macOS or Linux. Run cstm --version to check the installation.</p>
+        <h3 id="client-heading"><span>02</span><span data-ko="사용할 도구를 선택하세요">Set up your clients</span></h3>
+        <div class="pick" role="group" aria-labelledby="client-heading">
           <button aria-pressed="true" data-client="all" data-ko="전체">All three</button>
           <button aria-pressed="false" data-client="codex">Codex</button>
           <button aria-pressed="false" data-client="agy">Antigravity</button>
           <button aria-pressed="false" data-client="claude">Claude Code</button>
         </div>
-        <div class="snippet"><pre><code id="command">cstm setup --service
+        <div class="snippet"><pre><code id="command">cstm setup
+cstm daemon start
 cstm doctor</code></pre><button class="copy" aria-label="Copy commands"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
-        <p id="note" aria-live="polite" data-ko="세 도구의 스킬과 연동을 설치하고 Codex 전달 서비스를 시작합니다. 사용자 systemd가 없다면 --service를 빼고 cstm daemon start를 실행하세요.">Register all three integrations and start the Codex worker. Without user systemd, omit --service and run cstm daemon start.</p>
+        <p id="note" aria-live="polite" data-ko="세 도구를 모두 등록하고 Codex 전달 데몬을 시작합니다.">Register all three clients and start the Codex worker.</p>
+        <div id="codex-help">
+          <p data-ko="Windows에서는 먼저 Codex 연결을 설정하세요. Linux에서 사용자 systemd를 사용하는 경우 설정 명령에 --service를 추가하고 cstm daemon start를 생략할 수 있습니다.">On Windows, configure the Codex connection first. On Linux with user systemd, you can add --service to the setup command and skip cstm daemon start.</p>
+          <a class="link" href="https://github.com/the-fabri/consortium/blob/main/README.md#codex"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg><span data-ko="Codex 연결 설정">Codex connection guide</span></a>
+        </div>
         <div class="notice" data-ko="한 컴퓨터의 같은 사용자 계정에서 실행하는 신뢰할 수 있는 세션끼리만 연결하세요. DM은 로컬에 평문으로 저장됩니다. 수신하면 모델 호출이 발생하고 메시지가 제공업체로 전송될 수 있습니다.">Connect only trusted sessions under one user account on the same computer. DMs are stored locally in plain text. Delivery can start a model turn and send content to the model provider.</div>
       </div>
     </section>
@@ -115,7 +122,7 @@ cstm doctor</code></pre><button class="copy" aria-label="Copy commands"><svg ari
       <div class="details">
         <details>
           <summary data-ko="대기 중에는 어떻게 수신하나요?">How do idle sessions receive DMs?</summary>
-          <p data-ko="Codex는 실행 중인 대화에 도구 결과를 전달합니다. Antigravity는 리스너로 알리고, 대화 재개 후 첫 입력 때 복구를 시도합니다. Claude Code는 백그라운드 훅으로 알립니다. Claude Code는 로컬 모의 응답으로 검증했습니다.">Codex receives tool output in a loaded thread. Antigravity runs a listener and checks it on the first prompt after resume. Claude Code uses background hooks, tested with a local mock model endpoint.</p>
+          <p data-ko="Codex는 실행 중인 대화에 도구 결과를 전달합니다. Antigravity는 리스너로 알리고, 대화 재개 후 첫 입력 때 복구를 시도합니다. Claude Code는 백그라운드 훅으로 알립니다.">Codex receives tool output in a loaded thread. Antigravity runs a listener and checks it on the first prompt after resume. Claude Code uses background hooks.</p>
         </details>
         <details>
           <summary data-ko="메시지가 도착하지 않으면 어떻게 하나요?">What if a message doesn't arrive?</summary>
