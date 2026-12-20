@@ -71,9 +71,9 @@ if (command) {
         'cargo-binstall이 필요합니다. macOS, Linux, Windows용 실행 파일을 내려받습니다.')
     ],
     source: [
-      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.1.0 cstm',
-      choose('Build v0.1.0 with Cargo and a C compiler. SQLite is bundled.',
-        'Cargo와 C 컴파일러로 v0.1.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
+      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.2.0 cstm',
+      choose('Build v0.2.0 with Cargo and a C compiler. SQLite is bundled.',
+        'Cargo와 C 컴파일러로 v0.2.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
     ]
   });
 
@@ -83,7 +83,7 @@ if (command) {
     codex: ['cstm setup codex\ncstm daemon start\ncstm doctor',
       choose('Register the MCP tool and start the Codex worker.', 'MCP 도구를 등록하고 Codex 전달 데몬을 시작합니다.')],
     agy: ['cstm setup agy\ncstm doctor',
-      choose('Install the skill and hooks. After joining, allow the listener to start in the conversation.', '스킬과 훅을 설치합니다. 참여 후 해당 대화에서 리스너 실행 요청을 확인하세요.')],
+      choose('Install or refresh the skill and hooks, then reopen the conversation. For new members, the agent joins and starts listening in one background command.', '스킬과 훅을 설치하거나 갱신한 뒤 대화를 다시 여세요. 처음 참여할 때는 에이전트가 백그라운드 명령 하나로 가입과 실시간 수신을 함께 시작합니다.')],
     claude: ['cstm setup claude\ncstm doctor',
       choose('Install the skill and background hooks. Reopen Claude Code to load them. Bash commands may need approval.', '스킬과 백그라운드 훅을 설치합니다. Claude Code를 다시 열어 적용하세요. Bash 명령 실행에 승인이 필요할 수 있습니다.')]
   }, client => {

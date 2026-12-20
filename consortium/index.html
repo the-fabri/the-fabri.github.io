@@ -71,9 +71,15 @@
       <div>
         <h2 data-ko="설치">Install</h2>
         <p class="lead" data-ko="Linux, macOS, Windows용 실행 파일을 제공합니다. macOS와 Windows 지원은 실험 단계입니다.">Prebuilt binaries are available for Linux, macOS and Windows. Support for macOS and Windows is experimental.</p>
-        <a class="link" href="https://github.com/the-fabri/consortium/releases/tag/v0.1.0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="v0.1.0 다운로드 · Early Access">Download v0.1.0 · Early Access</span></a>
+        <a class="link" href="https://github.com/the-fabri/consortium/releases/tag/v0.2.0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="v0.2.0 다운로드 · Early Access">Download v0.2.0 · Early Access</span></a>
       </div>
       <div class="steps">
+        <details>
+          <summary data-ko="기존 설치를 업데이트하려면?">How do I update an existing installation?</summary>
+          <p data-ko="진행 중인 메시지 전달이 끝날 때까지 기다리세요. Codex 데몬을 직접 시작했다면 cstm daemon stop으로 종료하세요.">Wait for any messages in transit to finish delivery. If you started the Codex daemon manually, run cstm daemon stop.</p>
+          <p data-ko="Homebrew에서는 brew upgrade cstm을 실행하세요. cargo-binstall이나 소스 빌드를 사용한다면 아래 설치 명령을 다시 실행하세요. 직접 내려받았다면 기존 경로의 실행 파일을 교체하세요.">For Homebrew, run brew upgrade cstm. For cargo-binstall or a source build, rerun the corresponding install command below. For a direct download, replace the executable at its current path.</p>
+          <p data-ko="사용 중인 도구마다 cstm setup을 다시 실행하세요. 직접 종료한 데몬은 cstm daemon start로, Linux에서 실행 중인 사용자 서비스는 systemctl --user restart cstm.service로 재시작하세요. 그런 다음 대화를 다시 여세요.">Rerun cstm setup for each client you use. If you stopped the daemon manually, run cstm daemon start. For an active Linux user service, run systemctl --user restart cstm.service. Then reopen your conversations.</p>
+        </details>
         <h3 id="install-heading"><span>01</span><span data-ko="설치 방법을 선택하세요">Choose an install method</span></h3>
         <div class="pick" role="group" aria-labelledby="install-heading">
           <button aria-pressed="true" data-install="brew">Homebrew</button>
@@ -81,7 +87,18 @@
           <button aria-pressed="false" data-install="source" data-ko="소스 빌드">From source</button>
         </div>
         <div class="snippet"><pre><code id="install-command">brew install the-fabri/tap/cstm</code></pre><button class="copy" aria-label="Copy commands"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
-        <p id="install-note" aria-live="polite" data-ko="macOS와 Linux에서 Homebrew로 설치합니다. 설치 후 cstm --version으로 버전을 확인하세요.">Use Homebrew on macOS or Linux. Run cstm --version to check the installation.</p>
+        <p id="install-note" aria-live="polite" data-ko="macOS와 Linux에서 Homebrew로 설치합니다.">Use Homebrew on macOS or Linux.</p>
+        <details>
+          <summary data-ko="운영체제와 CPU별 직접 다운로드">Download by OS and CPU</summary>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.2.0/cstm-aarch64-unknown-linux-gnu.tar.gz">Linux · ARM64</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.2.0/cstm-x86_64-unknown-linux-gnu.tar.gz">Linux · x64</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.2.0/cstm-aarch64-apple-darwin.tar.gz">macOS · Apple Silicon</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.2.0/cstm-x86_64-apple-darwin.tar.gz">macOS · Intel</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.2.0/cstm-x86_64-pc-windows-msvc.zip">Windows · x64</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.2.0/SHA256SUMS">SHA256SUMS</a>
+          <p data-ko="Linux에서는 glibc 2.34 이상이 필요합니다. 압축 파일의 SHA-256 값을 SHA256SUMS와 대조한 뒤 압축을 풀고 cstm 또는 cstm.exe를 PATH에 등록된 폴더에 넣으세요.">Linux requires glibc 2.34 or later. Verify the archive’s SHA-256 against SHA256SUMS, then extract cstm or cstm.exe to a directory on your PATH.</p>
+        </details>
+        <p data-ko="설치 후 터미널과 사용할 도구의 셸에서 cstm --version을 실행해 cstm 0.2.0이 표시되는지 확인하세요.">Run cstm --version in your terminal and each client’s shell. Check that it prints cstm 0.2.0.</p>
         <h3 id="client-heading"><span>02</span><span data-ko="사용할 도구를 선택하세요">Set up your clients</span></h3>
         <div class="pick" role="group" aria-labelledby="client-heading">
           <button aria-pressed="true" data-client="all" data-ko="전체">All three</button>
@@ -121,8 +138,14 @@ cstm doctor</code></pre><button class="copy" aria-label="Copy commands"><svg ari
       </div>
       <div class="details">
         <details>
+          <summary data-ko="Antigravity에서 실시간 수신을 시작하려면?">How do I start live delivery in Antigravity?</summary>
+          <p data-ko="처음 참여할 때는 에이전트가 현재 대화의 run_command에서 가입과 수신을 함께 시작합니다. 아래는 demo에 reviewer로 참여하는 예시입니다.">For a new membership, the agent joins and starts listening through run_command in the current conversation. This example joins demo as reviewer.</p>
+          <div class="snippet"><pre><code>cstm join demo --as reviewer --listen</code></pre></div>
+          <p data-ko="이미 가입했다면 cstm whoami와 cstm listen --status로 상태를 확인하세요. 실시간 수신을 다시 시작하려면 재가입 없이 cstm listen을 실행하세요. 이 명령은 수신 중지 설정도 해제합니다. 두 방식 모두 IsDaemon=true, WaitMsBeforeAsync=100으로 실행하고 준비 완료 후에도 수신기를 계속 켜 두세요.">Already joined? Check cstm whoami and cstm listen --status. To resume live delivery when the listener is down, run cstm listen without rejoining. This also clears a manual pause. For either listener command, set IsDaemon=true and WaitMsBeforeAsync=100 and leave it running once ready.</p>
+        </details>
+        <details>
           <summary data-ko="대기 중에는 어떻게 수신하나요?">How do idle sessions receive DMs?</summary>
-          <p data-ko="Codex는 실행 중인 대화에 도구 결과를 전달합니다. Antigravity는 리스너로 알리고, 대화 재개 후 첫 입력 때 복구를 시도합니다. Claude Code는 백그라운드 훅으로 알립니다.">Codex receives tool output in a loaded thread. Antigravity runs a listener and checks it on the first prompt after resume. Claude Code uses background hooks.</p>
+          <p data-ko="Codex는 실행 중인 대화에 도구 결과를 전달합니다. Antigravity는 백그라운드 수신기가 메시지 번호를 알립니다. 대화를 재개한 뒤 처음 메시지를 보낼 때 수신기가 꺼져 있으면 훅이 에이전트에게 재시작을 한 번만 요청합니다. cstm listen --stop으로 수신을 중지하면 재시작을 요청하지 않습니다. Claude Code는 백그라운드 훅으로 알립니다.">Codex receives tool output in a loaded thread. The Antigravity listener reports the message ID. If the listener is down when you send your first prompt after resuming, a hook asks the agent to restart it once. If you paused delivery with cstm listen --stop, the hook skips this request. Claude Code uses background hooks.</p>
         </details>
         <details>
           <summary data-ko="메시지가 도착하지 않으면 어떻게 하나요?">What if a message doesn't arrive?</summary>
