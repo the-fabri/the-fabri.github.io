@@ -74,9 +74,9 @@ if (command) {
         'cargo-binstall이 필요합니다. macOS, Linux, Windows용 실행 파일을 내려받습니다.')
     ],
     source: [
-      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.5.0 cstm',
-      choose('Build v0.5.0 with Cargo and a C compiler. SQLite is bundled.',
-        'Cargo와 C 컴파일러로 v0.5.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
+      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.6.0 cstm',
+      choose('Build v0.6.0 with Cargo and a C compiler. SQLite is bundled.',
+        'Cargo와 C 컴파일러로 v0.6.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
     ]
   });
 

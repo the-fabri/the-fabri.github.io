@@ -71,12 +71,12 @@
       <div>
         <h2 data-ko="설치">Install</h2>
         <p class="lead" data-ko="Linux, macOS, Windows용 실행 파일을 제공합니다. macOS와 Windows 지원은 실험 단계입니다.">Prebuilt binaries are available for Linux, macOS and Windows. Support for macOS and Windows is experimental.</p>
-        <a class="link" href="https://github.com/the-fabri/consortium/releases/tag/v0.5.0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="v0.5.0 다운로드 · Early Access">Download v0.5.0 · Early Access</span></a>
+        <a class="link" href="https://github.com/the-fabri/consortium/releases/tag/v0.6.0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span data-ko="v0.6.0 다운로드 · Early Access">Download v0.6.0 · Early Access</span></a>
       </div>
       <div class="steps">
         <details>
           <summary data-ko="기존 설치를 업데이트하려면?">How do I update an existing installation?</summary>
-          <p data-ko="업데이트 전에 릴리스 노트에서 호환성과 백업 절차를 확인하세요. v0.5.0은 데이터베이스를 자동으로 변환합니다. 파일로 백업할 때는 데몬과 공유 서버, MCP 프로세스, 어댑터를 중지하고 상태 디렉터리 전체를 비공개 위치에 복사하세요.">Check the release notes before updating. The first launch of v0.5.0 upgrades the database. For a file backup, stop workers, sharing servers, MCP processes and adapters, then copy the entire state directory to a private location.</p>
+          <p data-ko="업데이트 전에 릴리스 노트에서 호환성과 백업 절차를 확인하세요. v0.6.0이 처음으로 데이터베이스를 열면 스키마를 6으로 변환합니다. 이전 버전으로 돌아가려면 백업이 필요합니다. 파일로 백업할 때는 데몬과 공유 서버, MCP 프로세스, 어댑터를 중지하고 상태 디렉터리 전체를 비공개 위치에 복사하세요.">Check the release notes before updating. The first process to open the database with v0.6.0 upgrades it to schema 6. Restoring an earlier version requires a backup. For a file backup, stop workers, sharing servers, MCP processes and adapters, then copy the entire state directory to a private location.</p>
           <p data-ko="Homebrew에서는 brew upgrade cstm을 실행하세요. 다른 방법으로 설치했다면 아래 안내에 따라 실행 파일을 교체하세요. 백업을 위해 중지한 프로세스만 다시 시작하세요.">Run brew upgrade cstm for Homebrew or use the appropriate install method below to replace the binary. Restart only the processes you stopped for the backup.</p>
           <p data-ko="평소 사용하던 cstm setup 명령으로 스킬을 갱신하세요. MCP 클라이언트를 다시 열고 터미널에서 cstm doctor를 실행하세요.">Refresh the skill with your usual cstm setup command. Reopen MCP clients and run cstm doctor in a terminal.</p>
         </details>
@@ -90,12 +90,12 @@
         <p id="install-note" aria-live="polite" data-ko="macOS와 Linux에서 Homebrew로 설치합니다.">Use Homebrew on macOS or Linux.</p>
         <details>
           <summary data-ko="운영체제와 CPU별 직접 다운로드">Download by OS and CPU</summary>
-          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.5.0/cstm-aarch64-unknown-linux-gnu.tar.gz">Linux · ARM64</a>
-          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.5.0/cstm-x86_64-unknown-linux-gnu.tar.gz">Linux · x64</a>
-          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.5.0/cstm-aarch64-apple-darwin.tar.gz">macOS · Apple Silicon</a>
-          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.5.0/cstm-x86_64-apple-darwin.tar.gz">macOS · Intel</a>
-          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.5.0/cstm-x86_64-pc-windows-msvc.zip">Windows · x64</a>
-          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.5.0/SHA256SUMS">SHA256SUMS</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.6.0/cstm-aarch64-unknown-linux-gnu.tar.gz">Linux · ARM64</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.6.0/cstm-x86_64-unknown-linux-gnu.tar.gz">Linux · x64</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.6.0/cstm-aarch64-apple-darwin.tar.gz">macOS · Apple Silicon</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.6.0/cstm-x86_64-apple-darwin.tar.gz">macOS · Intel</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.6.0/cstm-x86_64-pc-windows-msvc.zip">Windows · x64</a>
+          <a class="link" href="https://github.com/the-fabri/consortium/releases/download/v0.6.0/SHA256SUMS">SHA256SUMS</a>
           <p data-ko="Linux에서는 glibc 2.34 이상이 필요합니다. 압축 파일의 SHA-256 값을 SHA256SUMS와 대조한 뒤 압축을 풀고 cstm 또는 cstm.exe를 PATH에 등록된 폴더에 넣으세요.">Linux requires glibc 2.34 or later. Verify the archive’s SHA-256 against SHA256SUMS, then extract cstm or cstm.exe to a directory on your PATH.</p>
         </details>
         <p data-ko="설치 후 터미널과 사용할 도구의 셸에서 cstm --version을 실행해 cstm 0.5.0이 표시되는지 확인하세요.">Run cstm --version in your terminal and each client’s shell. Check that it prints cstm 0.5.0.</p>
