@@ -7,12 +7,15 @@ if (ko) {
   document.querySelector('nav').ariaLabel = '주요 메뉴';
   const menuButton = document.querySelector('.toggle');
   if (menuButton) menuButton.ariaLabel = '메뉴';
-  document.title = document.body.classList.contains('product') ? 'Consortium · Fabri' : 'Fabri';
+  document.querySelectorAll('[data-ko-href]').forEach(a => a.href = a.dataset.koHref);
+  const description = document.querySelector('meta[name="description"][data-ko-content]');
+  if (description) description.content = description.dataset.koContent;
   document.querySelector('.language span').textContent = 'EN';
   document.querySelector('.language').ariaLabel = 'Switch to English';
 }
 document.querySelectorAll('a[href^="./"],a[href^="../"]').forEach(a => {
   const target = new URL(a.href);
+  if (!target.pathname.endsWith('/')) return;
   if (target.protocol === 'file:') target.pathname += 'index.html';
   if (current.searchParams.has('lang')) target.searchParams.set('lang', choose('en', 'ko'));
   a.href = target;
@@ -71,9 +74,9 @@ if (command) {
         'cargo-binstall이 필요합니다. macOS, Linux, Windows용 실행 파일을 내려받습니다.')
     ],
     source: [
-      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.2.0 cstm',
-      choose('Build v0.2.0 with Cargo and a C compiler. SQLite is bundled.',
-        'Cargo와 C 컴파일러로 v0.2.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
+      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.5.0 cstm',
+      choose('Build v0.5.0 with Cargo and a C compiler. SQLite is bundled.',
+        'Cargo와 C 컴파일러로 v0.5.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
     ]
   });
 
@@ -89,7 +92,10 @@ if (command) {
   }, client => {
     codexHelp.hidden = client !== 'all' && client !== 'codex';
   });
-  const status = document.querySelector('#status');
+}
+
+const statusMessage = document.querySelector('#status');
+if (statusMessage) {
   let toast;
   for (const button of document.querySelectorAll('.copy')) {
     if (ko) button.ariaLabel = '복사';
@@ -97,14 +103,14 @@ if (command) {
       const code = button.parentElement.querySelector('code');
       try {
         await navigator.clipboard.writeText(code.textContent);
-        status.textContent = choose('Copied to clipboard', '클립보드에 복사했습니다.');
+        statusMessage.textContent = choose('Copied to clipboard', '클립보드에 복사했습니다.');
       } catch {
         const selection = window.getSelection();
         selection.selectAllChildren(code);
-        status.textContent = choose('Copy the selected text manually', '선택한 텍스트를 직접 복사하세요.');
+        statusMessage.textContent = choose('Copy the selected text manually', '선택한 텍스트를 직접 복사하세요.');
       }
       clearTimeout(toast);
-      toast = setTimeout(() => {status.textContent = '';}, 2200);
+      toast = setTimeout(() => {statusMessage.textContent = '';}, 2200);
     };
   }
 }

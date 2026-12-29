@@ -54,7 +54,7 @@
       line.append(text('code', '$ ' + entry.command, 'shell'));
       if (entry.message) {
         const m = entry.message;
-        const id = '#' + m.id + (m.reply_to ? ' ↳ #' + m.reply_to : '');
+        const id = '#' + m.id.slice(0,8) + (m.reply_to ? ' ↳ #' + m.reply_to.slice(0,8) : '');
         const result = text('div', id + '   @' + m.from + ' → @' + m.to, 'message');
         result.append(text('strong', m.body, 'body'));
         line.append(result);

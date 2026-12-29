@@ -20,39 +20,47 @@ const recording = [
     {
       "actor": "reviewer",
       "command": "cstm send builder 'Which file should I review?'",
-      "output": "↗ Queued #2 for @builder"
+      "output": "↗ Saved to manual inbox #e9c2e6a5-6028-403d-a570-843ac4d465c5 for @builder"
     }
   ],
   [
     {
       "actor": "builder",
-      "command": "cstm inbox --id 2 --json-output",
+      "command": "cstm inbox --id e9c2e6a5-6028-403d-a570-843ac4d465c5 --json-output",
       "message": {
-        "id": 2,
+        "id": "e9c2e6a5-6028-403d-a570-843ac4d465c5",
         "from": "reviewer",
         "to": "builder",
         "body": "Which file should I review?",
         "reply_to": null
+      },
+      "receipt": {
+        "before": false,
+        "after": true
       }
     }
   ],
   [
     {
       "actor": "builder",
-      "command": "cstm reply 2 'Start with src/store.rs.'",
-      "output": "↗ Queued #3 for @reviewer"
+      "command": "cstm reply e9c2e6a5-6028-403d-a570-843ac4d465c5 'Start with src/store.rs.'",
+      "output": "↗ Saved to manual inbox #0abc9b1b-c373-438b-8eed-ea36efa93ee6 for @reviewer"
     }
   ],
   [
     {
       "actor": "reviewer",
-      "command": "cstm inbox --id 3 --json-output",
+      "command": "cstm inbox --id 0abc9b1b-c373-438b-8eed-ea36efa93ee6 --json-output",
       "message": {
-        "id": 3,
+        "id": "0abc9b1b-c373-438b-8eed-ea36efa93ee6",
         "from": "builder",
         "to": "reviewer",
         "body": "Start with src/store.rs.",
-        "reply_to": 2
+        "reply_to": "e9c2e6a5-6028-403d-a570-843ac4d465c5"
+      },
+      "receipt": {
+        "before": false,
+        "after": true
       }
     }
   ]
