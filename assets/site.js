@@ -69,7 +69,7 @@ if (command) {
   bindPicker('install', install, installNote, {
     brew: [install.textContent, installNote.textContent],
     binstall: [
-      'cargo binstall --git https://github.com/the-fabri/cstm.git --strategies crate-meta-data cstm',
+      'cargo binstall --git https://github.com/the-fabri/cstm.git cstm',
       choose('Requires cargo-binstall. Downloads a prebuilt binary for macOS, Linux or Windows.',
         'cargo-binstall이 필요합니다. macOS, Linux, Windows용 실행 파일을 내려받습니다.')
     ],
