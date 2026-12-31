@@ -45,7 +45,7 @@ const command = document.querySelector('#command');
 if (command) {
   const codexHelp = document.querySelector('#codex-help');
   if (ko) {
-    const readme = 'https://github.com/the-fabri/consortium/blob/main/README.ko.md';
+    const readme = 'https://github.com/the-fabri/cstm/blob/main/README.ko.md';
     document.querySelector('[data-doc]').href = readme;
     codexHelp.querySelector('a').href = readme + '#codex';
   }
@@ -69,12 +69,12 @@ if (command) {
   bindPicker('install', install, installNote, {
     brew: [install.textContent, installNote.textContent],
     binstall: [
-      'cargo binstall --git https://github.com/the-fabri/consortium.git --strategies crate-meta-data cstm',
+      'cargo binstall --git https://github.com/the-fabri/cstm.git --strategies crate-meta-data cstm',
       choose('Requires cargo-binstall. Downloads a prebuilt binary for macOS, Linux or Windows.',
         'cargo-binstall이 필요합니다. macOS, Linux, Windows용 실행 파일을 내려받습니다.')
     ],
     source: [
-      'cargo install --locked --git https://github.com/the-fabri/consortium.git --tag v0.6.0 cstm',
+      'cargo install --locked --git https://github.com/the-fabri/cstm.git --tag v0.6.0 cstm',
       choose('Build v0.6.0 with Cargo and a C compiler. SQLite is bundled.',
         'Cargo와 C 컴파일러로 v0.6.0을 빌드합니다. SQLite는 실행 파일에 포함됩니다.')
     ]
